@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleUserRound, HelpCircle, Home, LogIn, Menu } from "lucide-react";
 import { useAuthModal } from "@/hooks/useAuthModal";
+import { useSession } from "next-auth/react";
 
 export default function UserMenu() {
+    const session = useSession();
     const { setOpen } = useAuthModal((state) => state);
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
-    const avatarUrl = "";
+    const avatarUrl = session.data?.user?.image;
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -67,17 +69,21 @@ export default function UserMenu() {
             {/* Dropdown Menu */}
             {isOpen && (
                 <div className="absolute right-0 top-12 z-50 w-60 rounded-xl border border-[#EBEBEB] bg-white py-2 shadow-[0_2px_16px_rgba(0,0,0,0.12)] sm:w-64">
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setIsOpen(false);
-                            setOpen();
-                        }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7F7F7]"
-                    >
-                        <LogIn className="h-4 w-4 text-[#222222]" />
-                        <span>Log in or sign up</span>
-                    </button>
+                    {session && session?.data?.user ? (
+                        <p>{session.data?.user?.email}</p>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setIsOpen(false);
+                                setOpen();
+                            }}
+                            className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7F7F7]"
+                        >
+                            <LogIn className="h-4 w-4 text-[#222222]" />
+                            <span>Log in or sign up</span>
+                        </button>
+                    )}
 
                     <div className="my-1.5 h-px bg-[#EBEBEB]" />
 

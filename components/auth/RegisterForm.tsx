@@ -66,8 +66,7 @@ export default function RegisterForm() {
                             type="text"
                             {...register("name", {
                                 required: "Name is required",
-                                onChange: () =>
-                                    clearErrors(["name", "email", "password"]),
+                                onChange: () => clearErrors(["name"]),
                             })}
                             placeholder="Jone Doe"
                             className="mt-0.5 w-full bg-transparent text-sm text-[#222222] placeholder-[#717171] focus:outline-none"
@@ -94,8 +93,7 @@ export default function RegisterForm() {
                             type="email"
                             {...register("email", {
                                 required: "Email is required",
-                                onChange: () =>
-                                    clearErrors(["name", "email", "password"]),
+                                onChange: () => clearErrors(["email"]),
                             })}
                             placeholder="name@example.com"
                             className="mt-0.5 w-full bg-transparent text-sm text-[#222222] placeholder-[#717171] focus:outline-none"
@@ -122,8 +120,7 @@ export default function RegisterForm() {
                             type={showPassword ? "text" : "password"}
                             {...register("password", {
                                 required: "Password is required",
-                                onChange: () =>
-                                    clearErrors(["name", "email", "password"]),
+                                onChange: () => clearErrors(["password"]),
                             })}
                             placeholder="Create a password"
                             className="mt-0.5 w-full bg-transparent text-sm text-[#222222] placeholder-[#717171] focus:outline-none"

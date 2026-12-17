@@ -1,14 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import SearchBar from "./SearchBar";
 import UserMenu from "./UserMenu";
 import AuthModal from "@/components/auth/AuthModal";
 import Logo from "./Logo";
 
 export default function Header() {
-    const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-
     return (
         <>
             <header className="fixed top-0 z-40 w-full border-b border-[#EBEBEB] bg-white">
